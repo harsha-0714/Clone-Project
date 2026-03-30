@@ -1,0 +1,142 @@
+<% layout("layouts/boilerplate") -%>
+<%= success %>
+    <!-- <h1>All Listings</h1>
+    <form method="GET" action="/listings/new">
+        <button type="submit">Create New Listing</button>
+    </form> -->
+    <style>
+        #filters{
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .filter{
+            margin-top: 1rem;
+            text-align: center;
+            margin-right: 2rem;
+            opacity: 0.7;
+        }
+        .filter:hover{
+            opacity: 1;
+            cursor: pointer;
+        }
+        .filter p{
+            font-size: 0.8rem;
+        }
+        .tax-info{
+            display: none;
+        }
+        .tax-toggle{
+            border: 1px solid black;
+            border-radius: 1rem;
+            height: 3rem;
+            padding: 1rem;
+            margin-left: 5rem;
+            display: flex;
+            align-items: center;
+        }
+    </style>
+
+    <div id="filters">
+        <div class="filter">
+            <div><i class="fa-solid fa-fire"></i></div>
+            <p>Trending</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-bed"></i></div>
+            <p>Rooms</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-mountain"></i></div>
+            <p>Mountains</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-mountain-city"></i></div>
+            <p>Iconic Cities</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-brands fa-fort-awesome"></i></div>
+            <p>Castles</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-person-swimming"></i></div>
+            <p>Beachfront</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-tractor"></i></div>
+            <p>Farms</p>
+        </div>
+        <div class="filter">
+                <div><i class="fa-solid fa-tent-arrow-down-to-line"></i></div>
+                <p>Camps</p>
+        </div>
+        <div class="filter">
+                    <div><i class="fa-solid fa-igloo"></i></div>
+                    <p>Igloos</p>
+        </div>
+        <div class="tax-toggle">
+            <div class="form-check-reverse form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="flexswitchCheckDefault">
+            <label class="form-check-label" for="flexswitchCheckDefault">Display Taxes</label>
+</div>
+        </div>
+    </div>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <% for(let listing of allListings) { %>
+    <div class="card listing-card" style="width: 20rem;">
+        <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image">
+        <div class="card-body">
+        <p class="card-text">
+            <%= listing.title %><br>
+            <%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %>/Day
+            <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
+            <br>
+        </p>
+        <a href="/listings/<%= listing._id %>">
+  <button type="button">View</button>
+</a>
+        <a href="/listings/<%= listing._id %>/edit">
+  <button type="button">Edit</button>
+</a>
+
+        <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+    <button type="submit" >Delete</button>
+        </form>   
+  </div>
+
+
+    </div>
+<% } %>
+
+
+</div>
+
+<script>
+    let taxSwitch = document.getElementById("flexswitchCheckDefault");
+    taxSwitch.addEventListener("click",() =>{
+        let taxInfo = document.querySelectorAll(".tax-info");
+        for(info of taxInfo){
+            if(info.style.display != "inline"){
+                info.style.display = "inline";
+            }else{
+                info.style.display = "none";
+            }
+        }
+    });
+</script>
+
+
+
+   
+<!-- <% for(let listing of allListings) { %>
+    <div>
+        <li><a href = "/listings/<%= listing._id %>"><%= listing.title %></h2></a></li>
+        <li><p><%= listing.description %></p></li>
+        <li><p>Price: $<%= listing.price %></p></li>
+    </div>
+<% } %> -->
+
+
+
+

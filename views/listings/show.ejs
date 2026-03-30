@@ -1,0 +1,107 @@
+<% layout("layouts/boilerplate") -%>
+  <div class="container mt-4 d-flex flex-column align-items-center">
+    <h3 class="mb-4"><%= listing.title %></h3>
+
+    <div class="card listing-card" style="width: 24rem;">
+      <img 
+        src="<%= listing.image && listing.image.url && listing.image.url.trim() !== '' 
+                ? listing.image.url 
+                : 'https://images.pexels.com/photos/1955134/pexels-photo-1955134.jpeg' %>" 
+        class="card-img-top" 
+        alt="listing_image"
+        style="object-fit: cover; height: 250px;"
+      >
+      <div class="card-body">
+        <p class="card-text">Owned by</p><i> <%= listing.owner ? listing.owner.username : "Unknown Owner" %> </i>
+        <p class="card-text"><%= listing.description %></p>
+        <p class="card-text">
+  <strong>Price:</strong> ₹<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %> / day
+</p>
+
+        <p class="card-text">
+          <strong>Location:</strong> <%= listing.location %>, <%= listing.country %>
+        </p>
+
+        <% if(currentUser && listing.owner && currentUser._id.equals(listing.owner._id)) { %>
+        <a href="/listings/<%= listing._id %>/edit" class="btn btn-warning">Edit This Listing</a>
+
+        <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="mt-2">
+          <button type="submit" class="btn btn-danger">Delete This Listing</button>
+        </form>
+        <% } %>
+      </div>
+    </div>
+    <div class="col-8 mx-auto">
+      <hr>
+      <% if(currentUser){ %>
+      <h4> Leave a Review</h4>
+      <form class="mb-3 needs-validation" action="/listings/<%= listing._id %>/reviews" method="POST" novalidate>
+        
+        <fieldset class="starability-slot">
+  <legend>Rating:</legend>
+  <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+  <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+  <label for="first-rate1" title="Terrible">1 star</label>
+  <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+  <label for="first-rate2" title="Not good">2 stars</label>
+  <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+  <label for="first-rate3" title="Average">3 stars</label>
+  <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+  <label for="first-rate4" title="Very good">4 stars</label>
+  <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+  <label for="first-rate5" title="Amazing">5 stars</label>
+</fieldset>
+
+        <div class="mb-3 mt-3">
+          <label for="comment" class="form-label">Comments</label>
+          <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control" required></textarea>
+          <div class="invalid-feedback">Please enter a valid comment.</div>
+        </div>
+        <button class="btn btn-outline-dark">Submit</button>
+      </form>
+      <% } else { %>
+        <p><a href="/login">Log in</a> to leave a review.</p>
+      <% } %>
+      <hr>
+      <p><b>All reviews</b></p>
+      <div class="row">
+      <% if(listing.reviews && listing.reviews.length > 0) { %>
+      <% for(let review of listing.reviews){ %>
+        <div class="card col-6 mb-3">
+          <div class="card-body">
+            <h5 class="card-title">@<%= review.author ? review.author.username : "Unknown User" %></h5>
+            <p class="card-text"><%= review.comment %></p>
+             <p class="starability-result card-text " data-rating="<%= review.rating %>">
+    Rated: <%= review.rating %> stars
+  </p>
+          </div>
+          <% if(currentUser && review.author && currentUser._id.equals(review.author._id)) { %>
+          <form class="mb-3" method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+            <button class="btn btn-sm btn-dark">Delete</button>
+          </form>
+          <% } %>
+        </div>
+      <% } %>
+      <% } else { %>
+        <p>No reviews yet. Be the first to leave one!</p>
+      <% } %>
+      </div>
+    </div>
+    <div class="col-8 mx-auto mt-4 mb-4">
+      <h4>Location</h4>
+      <div id="map" style="height:400px; width:100%; border-radius: 10px; border: 1px solid #ddd; z-index: 1;"></div>
+    </div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    const listing = {
+        title: "<%= listing.title %>",
+        location: "<%= listing.location %>",
+        country: "<%= listing.country %>",
+        geometry: {
+            coordinates: [<%= listing.geometry.coordinates[0] %>, <%= listing.geometry.coordinates[1] %>]
+        }
+    };
+</script>
+<script src="/js/map.js"></script>
+  </div>

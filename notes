@@ -1,0 +1,8 @@
+MVC : Model , View , Controller
+Implement design pattern for listings
+
+router.route :> a way to group together routers with different verbs but same paths
+
+enctype = "multipart/form-data" ==> use multer npm package handle multipart/form-data
+dotenv is a zero dependency module that loads environment variables from .env into process.env
+npm i cloudinary and npm i multer-storage-cloudinary

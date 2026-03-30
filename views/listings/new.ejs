@@ -1,0 +1,63 @@
+<% layout("layouts/boilerplate") -%>
+<body>
+  <div class="row">
+    <div class="col-8 offset-2">
+      <h3>Create New Listing</h3>
+
+      <form action="/listings" method="POST" class="row g-3 needs-validation" novalidate enctype="multipart/form-data">
+        <div class="col-md-6">
+          <label for="listingTitle" class="form-label">Title</label>
+          <input type="text" name="listing[title]" class="form-control" id="listingTitle" placeholder="Title" required>
+        </div>
+        <div class="col-12">
+          <label for="listingDescription" class="form-label">Description</label>
+          <textarea name="listing[description]" class="form-control" id="listingDescription" placeholder="Description" required></textarea>
+        </div>
+
+        <!-- <div class="col-12">
+          <label for="listingImage" class="form-label">Image URL</label>
+          <input type="url" name="listing[image][url]" class="form-control" id="listingImage" placeholder="Enter image URL" required>
+        </div> -->
+
+        <div class="col-12">
+          <label for="listingImage" class="form-label">Upload Image</label>
+          <input type="file" name="listing[image][url]" class="form-control" id="listingImage"  required>
+        </div>
+
+        <!-- Price -->
+        <div class="col-md-4">
+          <label for="listingPrice" class="form-label">Price</label>
+          <input type="text" name="listing[price]" class="form-control" id="listingPrice" placeholder="Price" required>
+        </div>
+
+        <!-- Country -->
+        <div class="col-md-8">
+          <label for="listingCountry" class="form-label">Country</label>
+          <input type="text" name="listing[country]" class="form-control" id="listingCountry" placeholder="Country" required>
+        </div>
+
+        <!-- Location -->
+        <div class="col-12">
+          <label for="listingLocation" class="form-label">Location</label>
+          <input type="text" name="listing[location]" class="form-control" id="listingLocation" placeholder="Location" required>
+        </div>
+
+        <!-- Terms checkbox -->
+        <div class="col-12">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="" id="agreeTerms" required>
+            <label class="form-check-label" for="agreeTerms">
+              Agree to terms and conditions
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit button -->
+        <div class="col-12">
+          <button class="btn btn-dark" type="submit">Add Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
